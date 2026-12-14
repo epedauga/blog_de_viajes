@@ -1,30 +1,122 @@
 # Blog de viajes y aventuras
 
-Preentrega 6: blog por consola con programación orientada a objetos y persistencia JSON.
+Preentrega 7: repositorio base de Django.
 
-## Ejecución
+## Descripción
 
-Abrir la carpeta del proyecto en VS Code y ejecutar desde su terminal:
+Proyecto de un blog de viajes y aventuras desarrollado con Python y Django.
+
+En esta preentrega se incorpora la estructura inicial de Django, la aplicación posts y la configuración básica del proyecto.
+
+Se conserva el blog por consola desarrollado en las preentregas anteriores, con programación orientada a objetos y persistencia JSON.
+
+## Instalación
+
+Clonar el repositorio:
 
 ```bash
-python main.py
+git clone https://github.com/epedauga/blog_de_viajes.git
 ```
 
-No requiere bibliotecas externas.
+Ingresar a la carpeta del repositorio:
+
+```bash
+cd blog_de_viajes
+```
+
+Crear el entorno virtual:
+
+```bash
+python -m venv .venv
+```
+
+Activar el entorno virtual en Windows CMD:
+
+```cmd
+.venv\Scripts\activate.bat
+```
+
+En Windows PowerShell:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+En Linux o macOS:
+
+```bash
+source .venv/bin/activate
+```
+
+Instalar las dependencias:
+
+```bash
+pip install -r requirements.txt
+```
+
+## Ejecución de Django
+
+Ejecutar desde la terminal:
+
+```bash
+python manage.py runserver
+```
+
+Abrir en el navegador:
+
+http://127.0.0.1:8000/
+
+Para detener el servidor, presionar Ctrl + C.
+
+## Configuración del proyecto
+
+- Python: 3.15.0.
+- Django: 6.1.4.
+- Proyecto Django: blog_project.
+- Aplicación principal: posts.
+- Idioma: español de Argentina.
+- Zona horaria: America/Argentina/Buenos_Aires.
 
 ## Estructura
 
+### Django
+
+- `manage.py`: archivo de administración y ejecución de Django.
+- `blog_project/`: configuración general del proyecto.
+- `blog_project/settings.py`: configuración de aplicaciones, idioma y zona horaria.
+- `blog_project/urls.py`: rutas principales del proyecto.
+- `posts/`: aplicación destinada a las publicaciones del blog.
+- `requirements.txt`: dependencias del proyecto.
+- `.gitignore`: archivos y carpetas excluidos del repositorio.
+
+### Blog por consola
+
 - `main.py`: crea el blog y coordina el menú.
 - `blog/__init__.py`: identifica el paquete.
-- `blog/modelos.py`: clases Autor, Post y Blog. Autor representa al autor, Post representa una publicación con un objeto Autor y Blog administra una lista de objetos Post.
-- `blog/datos.py`: carga diccionarios desde JSON, reconstruye objetos y guarda publicaciones convertidas a diccionarios.
+- `blog/modelos.py`: clases Autor, Post y Blog.
+- `blog/datos.py`: carga y guardado de publicaciones en JSON.
 - `blog/menu.py`: menú y entradas del usuario.
 - `blog/operaciones.py`: presentación de publicaciones en consola.
 - `blog/validaciones.py`: validación de objetos Post.
 - `posts.json`: publicaciones guardadas.
 
-## Cambios respecto a la preentrega 5
+## Ejecución del blog por consola
 
-Las publicaciones ahora son objetos. Las búsquedas y filtros son métodos de Blog que retornan listas. Se incorporaron la creación de publicaciones y el guardado manual (opción 6). Al iniciar se cargan los datos del JSON; al salir no se guardan automáticamente. Si el archivo falta o es inválido, se informa el problema. No guardar sobre un archivo inválido si se desea recuperar su contenido original.
+```bash
+python main.py
+```
 
-El cuarto post conserva el contenido vacío intencionalmente para probar la validación. Se mantiene en el JSON, pero se omite del listado y las búsquedas, como en la entrega anterior.
+El blog por consola conserva las funcionalidades de la preentrega 6: listado de publicaciones, búsqueda por título, filtrado por etiquetas, validación, creación de publicaciones y guardado manual en JSON.
+
+El cuarto post conserva el contenido vacío intencionalmente para probar la validación.
+
+## Cambios respecto a la preentrega 6
+
+- Instalación de Django en un entorno virtual.
+- Creación del proyecto blog_project.
+- Creación y registro de la aplicación posts.
+- Configuración del idioma y la zona horaria.
+- Incorporación de los archivos .gitignore y requirements.txt.
+- Actualización de la documentación.
+
+La versión web se encuentra en su etapa inicial. Los modelos, vistas, templates y funcionalidades web se incorporarán en las próximas unidades.
