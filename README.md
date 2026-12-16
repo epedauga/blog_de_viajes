@@ -1,12 +1,12 @@
 # Blog de viajes y aventuras
 
-Preentrega 7: repositorio base de Django.
+Preentrega 8: primer sitio Django con URLs, templates y static.
 
 ## Descripción
 
 Proyecto de un blog de viajes y aventuras desarrollado con Python y Django.
 
-En esta preentrega se incorpora la estructura inicial de Django, la aplicación posts y la configuración básica del proyecto.
+En esta preentrega se incorporan las páginas Inicio y Acerca de, conectadas con rutas, vistas, templates y CSS.
 
 Se conserva el blog por consola desarrollado en las preentregas anteriores, con programación orientada a objetos y persistencia JSON.
 
@@ -70,7 +70,7 @@ Para detener el servidor, presionar Ctrl + C.
 
 ## Configuración del proyecto
 
-- Python: 3.15.0.
+- Python: 3.12 o superior, compatible con la versión de Django indicada en requirements.txt.
 - Django: 6.1.4.
 - Proyecto Django: blog_project.
 - Aplicación principal: posts.
@@ -110,7 +110,7 @@ El blog por consola conserva las funcionalidades de la preentrega 6: listado de 
 
 El cuarto post conserva el contenido vacío intencionalmente para probar la validación.
 
-## Cambios respecto a la preentrega 6
+## Cambios respecto a la preentrega 6 (preentrega 7)
 
 - Instalación de Django en un entorno virtual.
 - Creación del proyecto blog_project.
@@ -119,4 +119,14 @@ El cuarto post conserva el contenido vacío intencionalmente para probar la vali
 - Incorporación de los archivos .gitignore y requirements.txt.
 - Actualización de la documentación.
 
-La versión web se encuentra en su etapa inicial. Los modelos, vistas, templates y funcionalidades web se incorporarán en las próximas unidades.
+## Cambios respecto a la preentrega 7
+
+- Rutas de la aplicación en `posts/urls.py`, conectadas mediante `include()`.
+- Vistas de Inicio y Acerca de en `posts/views.py`.
+- Plantilla base y páginas hijas en `posts/templates/posts/`.
+- CSS en `posts/static/posts/css/estilos.css`.
+- Corrección de la configuración `EMAIL_BACKEND`.
+
+Páginas disponibles: `/` y `/acerca-de/`.
+
+Los modelos propios, formularios y consultas a la base de datos se incorporarán en las próximas unidades.
