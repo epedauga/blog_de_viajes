@@ -1,12 +1,12 @@
 # Blog de viajes y aventuras
 
-Preentrega 8: primer sitio Django con URLs, templates y static.
+Preentrega 9: modelos, ORM y panel de administración.
 
 ## Descripción
 
 Proyecto de un blog de viajes y aventuras desarrollado con Python y Django.
 
-En esta preentrega se incorporan las páginas Inicio y Acerca de, conectadas con rutas, vistas, templates y CSS.
+Se conservan las páginas Inicio y Acerca de y se incorpora un listado dinámico de publicaciones almacenadas en SQLite.
 
 Se conserva el blog por consola desarrollado en las preentregas anteriores, con programación orientada a objetos y persistencia JSON.
 
@@ -53,6 +53,18 @@ Instalar las dependencias:
 ```bash
 pip install -r requirements.txt
 ```
+
+## Base de datos y administración
+
+Desde la raíz del proyecto, con el entorno virtual activado:
+
+```bash
+python manage.py makemigrations
+python manage.py migrate
+python manage.py createsuperuser
+```
+
+Iniciar el servidor y entrar a `http://127.0.0.1:8000/admin/` con el usuario creado. En Posts, agregar al menos tres publicaciones con distintos estados. Solo las publicadas se muestran en Inicio y Publicaciones, de la más reciente a la más antigua. La base de datos y las credenciales se mantienen localmente.
 
 ## Ejecución de Django
 
@@ -127,6 +139,11 @@ El cuarto post conserva el contenido vacío intencionalmente para probar la vali
 - CSS en `posts/static/posts/css/estilos.css`.
 - Corrección de la configuración `EMAIL_BACKEND`.
 
-Páginas disponibles: `/` y `/acerca-de/`.
+Páginas disponibles: `/`, `/acerca-de/`, `/posts/` y `/admin/`.
 
-Los modelos propios, formularios y consultas a la base de datos se incorporarán en las próximas unidades.
+## Cambios respecto a la preentrega 8
+
+- Modelo Post con título, contenido, autor, fecha de creación y estado.
+- Migración inicial del modelo y configuración de PostAdmin.
+- Consultas ORM y listado dinámico en Inicio y Publicaciones.
+- Se conservan la plantilla base, los estilos y el blog por consola.
