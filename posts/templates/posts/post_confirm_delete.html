@@ -1,0 +1,11 @@
+{% extends 'posts/base.html' %}
+
+{% block content %}
+    <h2>Eliminar publicación</h2>
+    <p>¿Querés eliminar "{{ post.titulo }}"?</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Confirmar eliminación</button>
+        <a href="{% url 'detalle_post' post.id %}">Cancelar</a>
+    </form>
+{% endblock %}

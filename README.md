@@ -1,6 +1,6 @@
 # Blog de viajes y aventuras
 
-Preentrega 9: modelos, ORM y panel de administración.
+Preentrega 10: CRUD de posts con imágenes.
 
 ## Descripción
 
@@ -64,7 +64,7 @@ python manage.py migrate
 python manage.py createsuperuser
 ```
 
-Iniciar el servidor y entrar a `http://127.0.0.1:8000/admin/` con el usuario creado. En Posts, agregar al menos tres publicaciones con distintos estados. Solo las publicadas se muestran en Inicio y Publicaciones, de la más reciente a la más antigua. La base de datos y las credenciales se mantienen localmente.
+Iniciar el servidor y entrar a `http://127.0.0.1:8000/admin/` con el usuario creado. En Posts, agregar al menos tres publicaciones con distintos estados. Inicio muestra solo las publicadas; Publicaciones muestra todos los estados para gestionarlos. Ambos listados ordenan de la más reciente a la más antigua. La base de datos y las credenciales se mantienen localmente.
 
 ## Ejecución de Django
 
@@ -147,3 +147,18 @@ Páginas disponibles: `/`, `/acerca-de/`, `/posts/` y `/admin/`.
 - Migración inicial del modelo y configuración de PostAdmin.
 - Consultas ORM y listado dinámico en Inicio y Publicaciones.
 - Se conservan la plantilla base, los estilos y el blog por consola.
+
+## Cambios respecto a la preentrega 9
+
+- Formulario PostForm para crear y editar publicaciones.
+- Listado, detalle, creación, edición y eliminación con confirmación.
+- Campo imagen opcional y nueva migración.
+- Pillow y configuración de archivos media.
+
+## Probar el CRUD y las imágenes
+
+Con el servidor iniciado, entrar a `/posts/` y elegir Crear publicación. Completar título, contenido, autor y estado; seleccionar una imagen si se desea y guardar. El detalle muestra la imagen cuando existe. Desde el detalle se puede editar, cambiar la imagen o eliminar el post con confirmación. También se puede crear un post sin imagen.
+
+`MEDIA_URL` es `/media/` y `MEDIA_ROOT` es `BASE_DIR / 'media'`. Django guarda las imágenes en `media/posts/` y las sirve durante el desarrollo. La carpeta media y la base SQLite son locales y no se suben al repositorio.
+
+Este checkpoint no incorpora autenticación ni permisos para el CRUD; está destinado a ejecución local de desarrollo.

@@ -30,3 +30,21 @@ h2, h3 {
 p {
     line-height: 1.6;
 }
+
+.imagen-post {
+    max-width: 100%;
+    height: auto;
+}
+
+form input, form textarea, form select {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+button {
+    background: #27594d;
+    color: white;
+    padding: 10px 16px;
+    border: 0;
+    cursor: pointer;
+}

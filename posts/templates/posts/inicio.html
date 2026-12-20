@@ -7,7 +7,7 @@
     <h2>Últimas publicaciones</h2>
     {% for post in posts %}
         <article>
-            <h3>{{ post.titulo }}</h3>
+            <h3><a href="{% url 'detalle_post' post.id %}">{{ post.titulo }}</a></h3>
             <p>{{ post.contenido }}</p>
             <p>Autor: {{ post.autor }} | Fecha: {{ post.fecha_creacion }}</p>
         </article>
